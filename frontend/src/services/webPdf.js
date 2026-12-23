@@ -74,7 +74,22 @@ export async function createValePdf(v, firmas) {
   const header = () => {
     if (logo) page.drawImage(logo, { x: LEFT, y: PAGE_H - 68, width: 120, height: 36 });
     else drawText('ROWAN NETWORKS', LEFT, 44, 120, { bold: true, size: 11 });
-    drawText('VALE DE BASTIDORES | ROWAN', LEFT + 130, 32, WIDTH - 130, { bold: true, size: 13, align: 'right' });
+    const movementLabels = {
+      ENTRADA: 'ENTRADA',
+      SALIDA: 'SALIDA',
+      ASIGNACION: 'ASIGNACIÓN',
+      PRESTAMO: 'PRÉSTAMO',
+    };
+
+    const movement = movementLabels[v.tipo_movimiento] || v.tipo_movimiento || '—';
+
+    drawText(
+      `VALE DE BASTIDORES | ROWAN · ${movement}`,
+      LEFT + 130,
+      32,
+      WIDTH - 130,
+      { bold: true, size: 10, align: 'right' }
+    );
     drawText(`VALE DE MAQUILA · ${v.codigo_formato}`, LEFT + 130, 50, WIDTH - 130, { size: 7, color: C.muted, align: 'right' });
     drawText(`FOLIO: ${v.folio}`, LEFT + 130, 62, WIDTH - 130, { bold: true, size: 10, color: C.accent, align: 'right' });
     page.drawLine({ start: { x: LEFT, y: PAGE_H - 80 }, end: { x: RIGHT, y: PAGE_H - 80 }, thickness: 1.5, color: C.heading });
