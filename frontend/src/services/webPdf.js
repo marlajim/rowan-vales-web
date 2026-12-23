@@ -81,6 +81,9 @@ export async function createValePdf(v, firmas) {
       PRESTAMO: 'PRÉSTAMO',
     };
 
+    console.log('DATOS DEL VALE:', v);
+    console.log('TIPO DE MOVIMIENTO:', v.tipo_movimiento);
+
     const movement = movementLabels[v.tipo_movimiento] || v.tipo_movimiento || '—';
 
     drawText(
