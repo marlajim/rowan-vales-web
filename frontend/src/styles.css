@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+/* 1. Variables: letra 13/15/18/28 px, espacios en múltiplos de 8 */
+:root {
+  --bg: #f4f6f9; --surface: #fff; --soft: #eef2f7;
+  --text: #26364a; --heading: #14283f; --muted: #607085;
+  --line: #dde4ed; --control: #b9c5d4;
+  --blue: #286ba7; --blue-hover: #1e568b; --on-blue: #fff; --red: #bd2941;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.45;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101925; --surface: #192533; --soft: #213041;
+  --text: #dbe4ee; --heading: #f4f7fa; --muted: #9dafc3;
+  --line: #2b3b4f; --control: #4a5f78;
+  --blue: #6ba9e2; --blue-hover: #8fc0ed; --on-blue: #0d1a28; --red: #e0586d;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+h1, h2, h3 { font-family: Manrope, sans-serif; color: var(--heading); margin: 0; line-height: 1.25; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* 3. Cabecera */
+.app-header { position: sticky; top: 0; z-index: 10; height: 68px; display: flex; align-items: center; gap: 40px; padding: 0 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 38px; height: 38px; object-fit: contain; }
+.brand span { font: 800 18px/1 Manrope, sans-serif; letter-spacing: 1px; color: var(--heading); }
+.brand small { display: block; margin-top: 4px; font: 700 8px 'DM Sans', sans-serif; letter-spacing: 3px; color: var(--muted); }
+.top-tabs { display: flex; height: 100%; gap: 8px; }
+.tab { display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.theme-toggle { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); }
+
+/* 4. Página y paneles */
+.page-content { padding: 32px 24px 64px; }
+.page-wrap { max-width: 1120px; margin: 0 auto; }
+.page-heading { margin-bottom: 24px; }
+.page-heading h1 { font-size: 28px; }
+.heading-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eyebrow { margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--blue); }
+.subheading, .section-title p { color: var(--muted); }
+.panel { margin-bottom: 24px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.section-title { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.section-title > span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--soft); color: var(--blue); font-size: 13px; font-weight: 700; }
+.section-title h2, .next-panel h2, .items h3 { font-size: 18px; }
+
+/* 5. Campos */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.form-grid.three { grid-template-columns: repeat(3, 200px); }
+.field, .item-field, .history-filter-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field { margin-bottom: 20px; }
+.field > label, .item-field > span, .signature-head label, .history-filter-field span { font-size: 13px; font-weight: 700; }
+input, select, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: var(--text); }
+textarea { resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+/* 6. Botones */
+.primary-button, .secondary-button, .danger-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 1px solid var(--control); border-radius: 8px; background: transparent; color: var(--text); font-weight: 700; text-decoration: none; }
+.primary-button { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.primary-button:hover { background: var(--blue-hover); }
+.secondary-button:hover, .icon-button:hover { background: var(--soft); }
+.danger-button { background: var(--red); border-color: var(--red); color: #fff; }
+.icon-button { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.icon-button.danger { color: var(--red); }
+.text-button, .pdf-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; background: transparent; color: var(--blue); font-weight: 700; white-space: nowrap; }
+
+/* 7. Artículos */
+.items { margin: 8px 0 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.items h3 { margin-bottom: 16px; }
+.item-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 44px; align-items: end; gap: 12px; margin-bottom: 12px; }
+.item-number { display: none; }
+.item-row + .item-row .item-field > span, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.item-row .icon-button:disabled { visibility: hidden; }
+.items-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.items-footer p { color: var(--muted); }
+.items-footer strong { margin-left: 8px; font-size: 18px; color: var(--heading); }
+
+/* 8. Firmas */
+.sign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.signature { min-width: 0; }
+.signature-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.signature-canvas { display: block; width: 100%; height: 220px; background: #fff; border: 1px dashed var(--control); border-radius: 8px; touch-action: none; }
+.signature small { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.form-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: 13px; }
+
+/* 9. Avisos, estados y ventanas */
+.alert { margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; }
+.success-panel { text-align: center; }
+.success-mark { width: 48px; height: 48px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 50%; background: #e3f4ea; color: #1f7a48; font-size: 24px; }
+.saved-location { margin-top: 12px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.next-panel p { margin: 8px 0 16px; color: var(--muted); }
+.button-row, .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.button-row { justify-content: flex-start; }
+.modal-actions { margin-top: 20px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0b1420cc; }
+.preview-modal, .confirm-modal { width: min(920px, 100%); max-height: 92vh; overflow: auto; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.confirm-modal { width: min(540px, 100%); }
+.confirm-modal p { margin-top: 12px; }
+.confirm-icon { margin-bottom: 12px; color: var(--red); }
+.modal-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.pdf-preview-frame { height: min(66vh, 700px); min-height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+.pdf-preview-frame iframe { width: 100%; height: 100%; border: 0; }
+.empty-state { min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 10. Histórico */
+.history-filter-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.history-date-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.history-filter-field { width: 180px; }
+.history-search-row { display: flex; gap: 12px; }
+.search-box { position: relative; flex: 1; }
+.search-box svg { position: absolute; left: 12px; top: 13px; color: var(--muted); }
+.search-box input { padding-left: 40px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { background: var(--soft); color: var(--muted); font-size: 13px; }
+.status { padding: 4px 10px; border-radius: 20px; background: var(--soft); font-size: 12px; font-weight: 700; }
+.arrow-text { display: block; color: var(--muted); }
+.table-actions, .pagination-controls { display: flex; align-items: center; gap: 12px; }
+.history-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; color: var(--muted); font-size: 13px; }
+
+/* 11. Pantallas angostas */
+@media (max-width: 760px) {
+  .app-header { gap: 12px; padding: 0 12px; }
+  .brand span { display: none; }
+  .tab { padding: 0 8px; }
+  .page-content { padding: 20px 12px 48px; }
+  .panel { padding: 20px 16px; }
+  .heading-row, .form-actions { flex-direction: column; align-items: stretch; }
+  .form-grid, .form-grid.three, .sign-grid { grid-template-columns: 1fr; }
+  .item-row { grid-template-columns: minmax(0, 1fr) 72px 44px; gap: 8px; }
+  .history-filter-field { width: 100%; }
+  .signature-canvas { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; }
+}
+
+/* 12. Proporción del formulario */
+@media (min-width: 761px) {
+  form > .panel:nth-of-type(1) .form-grid,
+  form > .panel:nth-of-type(2) .form-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  /* Información general: 4 campos arriba y 3 abajo */
+  form > .panel:nth-of-type(1) .field:nth-child(-n + 4) { grid-column: span 3; }
+  form > .panel:nth-of-type(1) .field:nth-child(5) { grid-column: span 2; }
+  form > .panel:nth-of-type(1) .field:nth-child(n + 6) { grid-column: span 5; }
+  /* Responsables: tres columnas iguales */
+  form > .panel:nth-of-type(2) .field { grid-column: span 4; }
+}

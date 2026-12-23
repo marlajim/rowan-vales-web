@@ -1,0 +1,58 @@
+[
+  {
+    "id": 6,
+    "descripcion": "Socket With Screw (Box Clamp) Terminals",
+    "marca": "FINDER",
+    "modelo": "95.03 SPA",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 7,
+    "descripcion": "DIN Power Module-Switching",
+    "marca": "LUTRON",
+    "modelo": "MQSE-4S1-D",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 5,
+    "descripcion": "myRoom Guestroom Control Edge 1 link",
+    "marca": "LUTRON",
+    "modelo": "MP-1L-GCU",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 4,
+    "descripcion": "myRoom Power Supply 30 PDU",
+    "marca": "LUTRON",
+    "modelo": "MQSPS-DH-1-30",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 1,
+    "descripcion": "DIN Rail Mount Block 2 Positions",
+    "marca": "WEIDMULLER",
+    "modelo": "1020100000",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 3,
+    "descripcion": "Fusible Terminal Block, Screw Connection",
+    "marca": "WEIDMULLER",
+    "modelo": "1011000000",
+    "unidad": "PZA",
+    "activo": true
+  },
+  {
+    "id": 2,
+    "descripcion": "W-Series, End Plate",
+    "marca": "WEIDMULLER",
+    "modelo": "1050000000",
+    "unidad": "PZA",
+    "activo": true
+  }
+]
