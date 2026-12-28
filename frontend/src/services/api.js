@@ -8,6 +8,21 @@ import {
 } from './webStorage';
 
 const isElectron = () => Boolean(window.rowan);
+export const esWeb = !isElectron();
+
+export const puedeCompartir = () => Boolean(navigator.canShare?.({
+  files: [new File([''], 'vale.pdf', { type: 'application/pdf' })]
+}));
+
+export async function compartirPdf(id, folio) {
+  const name = `Vale-${String(folio).replace(/[^a-z0-9_-]/gi, '_')}.pdf`;
+  const file = new File([await webGetPdf(id)], name, { type: 'application/pdf' });
+  try {
+    await navigator.share({ files: [file], title: name });
+  } catch (err) {
+    if (err.name !== 'AbortError') throw err;
+  }
+}
 
 function bridge() {
   if (!isElectron()) {
@@ -41,7 +56,10 @@ export async function previewVale(payload, firmas) {
 export async function guardarVale(payload, firmas) {
   if (isElectron()) return bridge().guardarVale(payload, firmas);
   const pdf = await createValePdf(payload, firmas);
-  return webSaveVale(payload, pdf);
+  const saved = await webSaveVale(payload, pdf);
+  // Pide al navegador que no borre el histórico para liberar espacio
+  navigator.storage?.persist?.().catch(() => {});
+  return saved;
 }
 
 export async function getVales(params = {}) {

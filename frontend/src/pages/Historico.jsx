@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Search, FileDown, RefreshCw, Plus, FileText, Trash2, Eye, X, ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { getVales, obtenerPdf, descargarPdf, eliminarVale, errorText } from '../services/api';
+import { Search, FileDown, RefreshCw, FileText, Trash2, Eye, X, ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
+import { getVales, obtenerPdf, descargarPdf, eliminarVale, errorText, esWeb } from '../services/api';
 
 const pad = value => String(value).padStart(2, '0');
 const localDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -9,7 +8,7 @@ const currentMonthRange = () => {
   const now = new Date();
   return {
     desde: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-01`,
-    hasta: localDate(new Date(now.getFullYear(), now.getMonth() + 1, 0))
+    hasta: localDate(now)
   };
 };
 const fmt = value => {
@@ -56,7 +55,7 @@ export default function Historico() {
         setVales(result.items);
         setPagination(result.pagination);
       } catch {
-        if (active) setError('No se pudo cargar el histórico. Revisa el archivo del histórico.');
+        if (active) setError('No se pudo cargar el histórico. Cierra la app y vuelve a abrirla.');
       } finally {
         if (active) setLoading(false);
       }
@@ -158,13 +157,12 @@ export default function Historico() {
 
   return (
     <div className="page-wrap">
-      <div className="page-heading heading-row">
+      <div className="page-heading heading-row history-heading">
         <div>
           <p className="eyebrow">CONSULTA</p>
           <h1>Histórico de vales</h1>
           <p className="subheading">Consulta los documentos del periodo seleccionado.</p>
         </div>
-        <Link className="primary-button" to="/nuevo"><Plus size={17}/> Nuevo vale</Link>
       </div>
 
       <section className="panel history-panel">
@@ -230,7 +228,7 @@ export default function Historico() {
                     <td data-label="Acciones">
                       <div className="table-actions">
                         <button className="pdf-link" type="button" onClick={() => openPreview(vale)} disabled={previewLoading}><Eye size={16}/> Ver</button>
-                        <button className="pdf-link" type="button" onClick={() => download(vale)} disabled={busy === vale.id}><FileDown size={16}/> Descargar PDF</button>
+                        <button className="pdf-link" type="button" onClick={() => download(vale)} disabled={busy === vale.id}><FileDown size={16}/> {esWeb ? 'Descargar PDF' : 'Abrir PDF'}</button>
                         <button className="icon-button danger" type="button" onClick={() => setDeleteTarget(vale)} disabled={busy === vale.id} aria-label={`Eliminar vale ${vale.folio}`} title="Quitar del histórico"><Trash2 size={16}/></button>
                       </div>
                     </td>
@@ -241,7 +239,7 @@ export default function Historico() {
           </div>
         )}
 
-        <div className="history-pagination">
+        {totalPages > 1 && <div className="history-pagination">
           <span>{pagination.total} {pagination.total === 1 ? 'vale' : 'vales'} · 20 por página</span>
           <div className="pagination-controls">
             <button className="secondary-button" type="button" onClick={() => setPage(current => Math.max(1, current - 1))} disabled={loading || page <= 1}>
@@ -252,7 +250,7 @@ export default function Historico() {
               Siguiente <ChevronRight size={16}/>
             </button>
           </div>
-        </div>
+        </div>}
       </section>
 
       {deleteTarget && (
@@ -261,12 +259,12 @@ export default function Historico() {
             <div className="confirm-icon"><Trash2 size={22}/></div>
             <h2 id="delete-title">Quitar vale del histórico</h2>
             <p>El vale <strong>{deleteTarget.folio}</strong> se quitará del histórico y no podrás recuperarlo desde la app.</p>
-            <p>¿Quieres borrar también el PDF? Si lo borras, se enviará a la Papelera.</p>
+            <p>{esWeb ? 'También se borrará el PDF guardado en la app. Las copias que hayas descargado se conservan.' : '¿Quieres borrar también el PDF? Si lo borras, se enviará a la Papelera.'}</p>
             <p style={{ overflowWrap: 'anywhere' }}><small>{deleteTarget.filePath}</small></p>
             <div className="modal-actions" style={{ flexWrap: 'wrap' }}>
               <button className="secondary-button" type="button" onClick={() => setDeleteTarget(null)}>Cancelar</button>
-              <button className="secondary-button" type="button" onClick={() => remove(false)} disabled={busy === deleteTarget.id}>Quitar y conservar PDF</button>
-              <button className="danger-button" type="button" onClick={() => remove(true)} disabled={busy === deleteTarget.id}>Quitar y borrar PDF</button>
+              {!esWeb && <button className="secondary-button" type="button" onClick={() => remove(false)} disabled={busy === deleteTarget.id}>Quitar y conservar PDF</button>}
+              <button className="danger-button" type="button" onClick={() => remove(true)} disabled={busy === deleteTarget.id}>{esWeb ? 'Eliminar vale' : 'Quitar y borrar PDF'}</button>
             </div>
           </section>
         </div>
@@ -282,7 +280,7 @@ export default function Historico() {
             <div className="pdf-preview-frame"><iframe title={`Vista previa del vale ${selected.folio}`} src={previewPdf}/></div>
             <div className="modal-actions">
               <button className="secondary-button" type="button" onClick={closePreview}>Cerrar</button>
-              <button className="primary-button" type="button" onClick={() => download(selected)}><FileDown size={17}/> Descargar PDF</button>
+              <button className="primary-button" type="button" onClick={() => download(selected)}><FileDown size={17}/> {esWeb ? 'Descargar PDF' : 'Abrir PDF'}</button>
             </div>
           </section>
         </div>
