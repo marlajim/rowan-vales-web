@@ -9,7 +9,11 @@ import {
   X,
 } from 'lucide-react';
 import {
+  compartirPdf,
+  descargarPdf,
   errorText,
+  esWeb,
+  puedeCompartir,
   getModelos,
   guardarVale,
   previewVale,
@@ -163,10 +167,22 @@ export default function NuevoVale() {
       closePreview();
       setCreated(saved);
       setAskNew(true);
+      // En web no hay diálogo de guardar: se descarga al generar
+      if (esWeb) await descargar(saved);
     } catch (err) {
       setError(errorText(err) || 'No se pudo guardar el vale.');
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function descargar(vale) {
+    try {
+      await descargarPdf(vale.id, vale.folio);
+    } catch {
+      setError(
+        'El vale se guardó, pero no se pudo descargar. Intenta desde el Histórico.',
+      );
     }
   }
 
@@ -192,7 +208,40 @@ export default function NuevoVale() {
         <section className="panel success-panel" role="status">
           <div className="success-mark">✓</div>
           <h2>Vale guardado correctamente</h2>
-          <p>El PDF se guardó en la ubicación que seleccionaste.</p>
+          <p>
+            {esWeb
+              ? 'El vale quedó en el histórico de este dispositivo.'
+              : 'El PDF se guardó en la ubicación que seleccionaste.'}
+          </p>
+          {esWeb && (
+            <div className="button-row success-actions">
+              <button
+                className="primary-button"
+                type="button"
+                onClick={() => descargar(created)}
+              >
+                Descargar PDF
+              </button>
+              {puedeCompartir() && (
+                <button
+                  className="secondary-button"
+                  type="button"
+                  onClick={() =>
+                    compartirPdf(created.id, created.folio).catch(() =>
+                      setError('No se pudo compartir el PDF.'),
+                    )
+                  }
+                >
+                  Guardar o compartir
+                </button>
+              )}
+            </div>
+          )}
+          {error && (
+            <div className="alert error" role="alert">
+              {error}
+            </div>
+          )}
           {created.filePath && (
             <p className="saved-location">{created.filePath}</p>
           )}
@@ -578,7 +627,11 @@ export default function NuevoVale() {
                 ) : (
                   <Save size={17} />
                 )}{' '}
-                {saving ? 'Guardando…' : 'Generar vale'}
+                {saving
+                  ? 'Guardando…'
+                  : esWeb
+                    ? 'Generar y descargar'
+                    : 'Generar vale'}
               </button>
             </div>
           </section>
