@@ -118,6 +118,7 @@ export async function webDownloadPdf(id, folio = 'vale') {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // iOS lee el archivo hasta que se toca "Guardar": no liberarlo enseguida
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   return true;
 }
