@@ -20,6 +20,10 @@ import {
 } from '../services/api';
 import SignaturePad from '../components/SignaturePad';
 
+// En iPhone/iPad la descarga automática se atora: ahí se usa el botón
+const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 const emptyLine = () => ({
   key: crypto.randomUUID(),
   modelo_id: '',
@@ -171,7 +175,7 @@ export default function NuevoVale() {
       setCreated(saved);
       setAskNew(true);
       // En web no hay diálogo de guardar: se descarga al generar
-      if (esWeb) await descargar(saved);
+      if (esWeb && !esIOS) await descargar(saved);
     } catch (err) {
       setError(errorText(err) || 'No se pudo guardar el vale.');
     } finally {
@@ -632,7 +636,7 @@ export default function NuevoVale() {
                 )}{' '}
                 {saving
                   ? 'Guardando…'
-                  : esWeb
+                  : esWeb && !esIOS
                     ? 'Generar y descargar'
                     : 'Generar vale'}
               </button>
