@@ -77,6 +77,9 @@ export default function NuevoVale() {
       .finally(() => setLoadingModels(false));
   }, []);
   const update = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+  // Solo letras y espacios en los nombres
+  const updateNombre = (key, value) =>
+    update(key, value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, ''));
   const updateLine = (index, key, value) =>
     setForm((f) => ({
       ...f,
@@ -386,7 +389,7 @@ export default function NuevoVale() {
             <Field label="Solicita" required>
               <input
                 value={form.solicita}
-                onChange={(e) => update('solicita', e.target.value)}
+                onChange={(e) => updateNombre('solicita', e.target.value)}
                 placeholder="Nombre completo"
                 required
                 maxLength="150"
@@ -395,7 +398,7 @@ export default function NuevoVale() {
             <Field label="Entregado por" required>
               <input
                 value={form.entregado_por}
-                onChange={(e) => update('entregado_por', e.target.value)}
+                onChange={(e) => updateNombre('entregado_por', e.target.value)}
                 placeholder="Nombre completo"
                 required
                 maxLength="150"
@@ -404,7 +407,7 @@ export default function NuevoVale() {
             <Field label="Recibido por" required>
               <input
                 value={form.recibido_por}
-                onChange={(e) => update('recibido_por', e.target.value)}
+                onChange={(e) => updateNombre('recibido_por', e.target.value)}
                 placeholder="Nombre completo"
                 required
                 maxLength="150"
