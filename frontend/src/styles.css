@@ -379,3 +379,37 @@ input, select, textarea {
     font-size: 14px;
   }
 }
+
+/* 15. iPhone y iPad: campos que se salen de la tarjeta */
+input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+input[type='date']::-webkit-date-and-time-value {
+  min-height: 1.45em;
+  text-align: left;
+}
+.form-grid > *,
+.sign-grid > *,
+.history-date-fields > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .form-grid,
+  .form-grid.three,
+  .sign-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Con menos de 16px, iOS hace zoom al tocar un campo */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
